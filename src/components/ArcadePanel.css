@@ -1,0 +1,401 @@
+.arcade-unified-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: transparent;
+  font-family: 'Outfit', sans-serif;
+  overflow: hidden;
+  padding: 0;
+}
+
+.editor-main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Scrollbar tweaks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Top Selection - Stacked Rows */
+.editor-top-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.editor-top-grid .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.editor-top-grid .form-group label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e3c72;
+}
+
+/* Available Fields container */
+.editor-section-v3 {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.section-header-v3 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e3c72;
+  padding: 0;
+  margin: 0;
+}
+
+/* Fields and Search Styling */
+.arcade-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 6px 12px;
+  margin-bottom: 8px;
+  transition: all 0.2s ease;
+}
+.arcade-search-box:focus-within {
+  border-color: #3b82f6;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+.arcade-search-icon {
+  color: #94a3b8;
+  flex-shrink: 0;
+}
+.arcade-search-input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  font-size: 12.5px;
+  color: #1e293b;
+  outline: none;
+}
+
+/* Category styling */
+.field-category-block {
+  margin-bottom: 6px;
+  border: 1.5px solid #f1f5f9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.01);
+}
+.field-category-header {
+  width: 100%;
+  background: #f8fafc;
+  border: none;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+.field-category-header:hover {
+  background: #f1f5f9;
+  color: #1e3c72;
+}
+.field-category-content {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0;
+  border-top: 1px solid #f1f5f9;
+  max-height: 250px;
+  overflow-y: auto;
+}
+.field-item-row {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.field-item-row:hover {
+  background: #f0f7ff;
+}
+.field-type-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.field-type-badge.text { background: #e0f2fe; color: #0369a1; }
+.field-type-badge.number { background: #dcfce7; color: #15803d; }
+.field-type-badge.date { background: #fef3c7; color: #b45309; }
+.field-type-badge.boolean { background: #f3e8ff; color: #6b21a8; }
+
+.field-meta-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+.field-alias-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e293b;
+}
+.field-name-label {
+  font-size: 10px;
+  color: #64748b;
+  font-family: 'Fira Code', monospace;
+}
+
+/* Functions section styling */
+.functions-panel-section {
+  border: 1.5px solid #f1f5f9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+.functions-panel-header {
+  width: 100%;
+  background: #ffffff;
+  border: none;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e3c72;
+}
+.functions-panel-content {
+  padding: 8px 16px 16px 16px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.func-category-block {
+  border: 1px solid #f1f5f9;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.func-category-header {
+  width: 100%;
+  background: #f8fafc;
+  border: none;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+}
+.func-category-header:hover {
+  background: #f1f5f9;
+}
+.func-category-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+}
+.func-link-v3 {
+  font-size: 11px;
+  font-weight: 600;
+  color: #1e3c72;
+  background: #f0f7ff;
+  border: 1px solid rgba(59, 130, 246, 0.1);
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.func-link-v3:hover {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+/* Workspace / Editor */
+.editor-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.workspace-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e3c72;
+}
+
+.status-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.status-tag.success { background: #dcfce7; color: #166534; }
+.status-tag.error { background: #fee2e2; color: #991b1b; }
+
+.monaco-unified-wrapper {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Footer & Buttons V5 - Fixed Responsive Balanced Layout */
+.editor-footer {
+  padding: 16px 0;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: transparent;
+  width: 100%;
+}
+
+.editor-btn-primary, .editor-btn-secondary, .editor-btn-outline {
+  flex: 1; /* Equal weight for all buttons */
+  min-width: 0; /* Prevents overflow */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Primary Button - Apply (Red to Navy Gradient) */
+.editor-btn-primary {
+  background: linear-gradient(to right, #DF261C, #1e3c72);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 15px rgba(223, 38, 28, 0.2);
+}
+
+.editor-btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(30, 60, 114, 0.25);
+  background: linear-gradient(to right, #ef4444, #2a5298);
+}
+
+/* Secondary Buttons - Reset & Validate (White with Navy Text) */
+.editor-btn-secondary, .editor-btn-outline {
+  background: white;
+  border: 1.5px solid #e2e8f0;
+  color: #1e3c72;
+}
+
+.editor-btn-secondary:hover, .editor-btn-outline:hover {
+  background: #f8fafc;
+  border-color: #1e3c72;
+}
+
+.editor-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.loading-text, .empty-text {
+  font-size: 12px;
+  color: #94a3b8;
+  padding: 8px 0;
+  font-style: italic;
+}
+
+/* Preview Output Box */
+.arcade-preview-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.01);
+}
+.arcade-preview-title {
+  font-size: 10px;
+  font-weight: 800;
+  color: #64748b;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+.arcade-preview-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  padding: 6px 0;
+  border-bottom: 1px dashed #e2e8f0;
+}
+.arcade-preview-row:last-child {
+  border-bottom: none;
+}
+.arcade-preview-id {
+  font-weight: 600;
+  color: #1e293b;
+}
+.arcade-preview-val {
+  font-family: monospace;
+  color: #2563eb;
+  font-weight: 700;
+}
+.empty-box-fields {
+  border: 1.5px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  background: #f8fafc;
+}

@@ -1,0 +1,331 @@
+.map-info-widget-wrapper {
+  position: absolute;
+  bottom: 30px;
+  left: 16px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px; /* 12px-16px gap between Compass and panel */
+  pointer-events: none; /* Let pointer events fall through to map, except on active children */
+  box-sizing: border-box;
+}
+
+.standalone-compass-widget {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  pointer-events: auto;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.standalone-compass-widget:hover {
+  background: rgba(255, 255, 255, 0.95);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.map-info-widget {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  padding: 4px 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column; /* Stack rows vertically */
+  align-items: flex-start;
+  gap: 4px;
+  pointer-events: auto; /* Required for dropdown clicks */
+  box-sizing: border-box;
+}
+
+.info-row-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.coords-row {
+  /* Coordinates row specific style */
+}
+
+.scale-row {
+  /* Scale & Scale bar row specific style */
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Inter', -apple-system, sans-serif;
+  font-size: 12px;
+  color: #1a2f4d;
+  white-space: nowrap;
+}
+
+.info-item-label {
+  font-weight: 700;
+  color: #4a5568;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+/* Mini Select dropdown styling */
+.mini-select-container {
+  position: relative;
+  display: inline-block;
+}
+
+.mini-select-trigger {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2d3748;
+  transition: all 0.2s ease;
+  min-width: 90px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.mini-select-trigger:hover {
+  background: #f7fafc;
+  border-color: rgba(0, 0, 0, 0.25);
+}
+
+.scale-select-trigger {
+  cursor: text;
+}
+
+.scale-select-trigger:focus-within {
+  border-color: #DF261C;
+  box-shadow: 0 0 0 2px rgba(223, 38, 28, 0.15);
+}
+
+.scale-select-input {
+  border: none;
+  background: transparent;
+  outline: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 100px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2d3748;
+  box-sizing: border-box;
+}
+
+.mini-select-value {
+  white-space: nowrap;
+}
+
+.mini-select-arrow {
+  font-size: 10px;
+  color: #a0aec0;
+  user-select: none;
+}
+
+.mini-select-dropdown {
+  position: absolute;
+  bottom: calc(100% + 4px); /* Opens upwards by default to avoid screen clipping */
+  left: 0;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  min-width: 250px;
+  max-height: 250px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+
+.mini-select-option {
+  padding: 6px 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: #2d3748;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.mini-select-option:hover {
+  background: #f7fafc;
+  color: #DF261C;
+}
+
+.mini-select-option.active {
+  background: rgba(223, 38, 28, 0.08);
+  color: #DF261C;
+  font-weight: 700;
+}
+
+/* Scale Bar */
+.scale-bar-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scale-bar-segment {
+  width: 80px;
+  height: 8px;
+  border-bottom: 2px solid #1a2f4d;
+  border-left: 2px solid #1a2f4d;
+  border-right: 2px solid #1a2f4d;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scale-bar-label-inner {
+  font-size: 9px;
+  font-weight: 700;
+  color: #1a2f4d;
+  position: relative;
+  top: -1px;
+}
+
+/* Compass reference styling */
+.info-widget-divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.08);
+  margin: 2px 0;
+}
+
+.compass-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.compass-reference-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+}
+
+.compass-ref-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1C1C1C;
+  border-radius: 50%;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 28px;
+  height: 28px;
+}
+
+.compass-ref-btn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+  transform: scale(1.05);
+}
+
+.compass-ref-btn svg {
+  display: block;
+}
+
+/* ── RTL overrides ──────────────────────────────────────── */
+[dir="rtl"] .map-info-widget-wrapper {
+  left: auto;
+  right: 16px;
+}
+
+[dir="rtl"] .mini-select-option {
+  text-align: right;
+}
+
+[dir="rtl"] .mini-select-dropdown {
+  left: auto;
+  right: 0;
+}
+
+/* Mobile responsive view: hidden or minimized */
+@media (max-width: 768px) {
+  .map-info-widget-wrapper {
+    bottom: 12px !important;
+    left: 12px !important;
+    gap: 8px !important;
+  }
+  
+  [dir="rtl"] .map-info-widget-wrapper {
+    left: auto !important;
+    right: 12px !important;
+  }
+
+  .map-info-widget {
+    padding: 4px 8px !important;
+    gap: 8px !important;
+  }
+
+  .info-item-label,
+  .info-widget-divider {
+    display: none; /* Hide labels and dividers to save space on mobile */
+  }
+
+  .mini-select-trigger {
+    padding: 2px 6px !important;
+    font-size: 10px !important;
+    min-width: 50px !important;
+  }
+
+  .scale-bar-segment {
+    width: 50px !important;
+    height: 8px !important;
+  }
+
+  .scale-bar-label-inner {
+    font-size: 8px !important;
+  }
+}
+
+/* Tablet view styling: float below in lower-left area */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .map-info-widget-wrapper {
+    bottom: 120px !important;
+    top: auto !important;
+    left: 16px !important;
+    max-width: 320px !important;
+  }
+
+  [dir="rtl"] .map-info-widget-wrapper {
+    left: auto !important;
+    right: 16px !important;
+  }
+
+  .map-info-widget {
+    padding: 8px 12px !important;
+    gap: 8px !important;
+    border-radius: 8px !important;
+  }
+}
